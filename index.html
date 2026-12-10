@@ -781,6 +781,11 @@ host.editContext.addEventListener('textupdate', e =&gt; {
                                 </ol>
                             </li>
                             <li>Let |oldEditContext| be the value of [=this=]'s internal [[\EditContext]] slot.</li>
+                            <li>Let |previouslyEditable| be false.</li>
+                            <li>If the
+                                <a href="https://html.spec.whatwg.org/multipage/semantics-other.html#selector-read-write"><code>:read-write</code></a>
+                                <a href="https://drafts.csswg.org/selectors/#pseudo-class">pseudo-class</a> matches [=this=],
+                                then set |previouslyEditable| to true.</li>
                             <li>
                                 If |oldEditContext| is not null and |oldEditContext| is [=this=]'s
                                 <a href="https://dom.spec.whatwg.org/#concept-node-document">node document</a>'s
@@ -799,6 +804,20 @@ host.editContext.addEventListener('textupdate', e =&gt; {
                             <li>If |oldEditContext| is not null, set |oldEditContext|'s <a>associated element</a> to null.</li>
                             <li>If |editContext| is not null, then set |editContext|'s <a>associated element</a> to [=this=].
                             <li>Set [=this=]'s internal [[\EditContext]] slot to be |editContext|.</li>
+                            <li>Let |currentlyEditable| be false.</li>
+                            <li>If the
+                                <a href="https://html.spec.whatwg.org/multipage/semantics-other.html#selector-read-write"><code>:read-write</code></a>
+                                <a href="https://drafts.csswg.org/selectors/#pseudo-class">pseudo-class</a> matches [=this=],
+                                then set |currentlyEditable| to true.</li>
+                            <li>If |previouslyEditable| is not equal to |currentlyEditable| and [=this=]'s
+                                <a href="https://dom.spec.whatwg.org/#concept-tree-parent">parent</a>
+                                is not <a href="https://w3c.github.io/editing/docs/execCommand/#editable">editable</a>
+                                and [=this=] is <a href="https://dom.spec.whatwg.org/#connected">connected</a>, then
+                                [=fire an event=] named
+                                <a href="https://html.spec.whatwg.org/multipage/interaction.html#the-editabilitychanged-event">editabilitychanged</a>
+                                at [=this=] with <a href="https://dom.spec.whatwg.org/#dom-event-composed">composed</a>
+                                set to true and <a href="https://dom.spec.whatwg.org/#dom-event-bubbles">bubbles</a>
+                                set to true.</li>
                         </ol>
                     </div><!-- algorithm -->
                 </dd>
