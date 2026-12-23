@@ -464,7 +464,7 @@
                 let lineStartX = anchorX + textFormat.rangeStart * charWidth;
                 let lineEndX = anchorX + textFormat.rangeEnd * charWidth;
                 
-                canvasContext2D.lineWidth = (textFormat.underlineThickness == 'Thick')?
+                canvasContext2D.lineWidth = (textFormat.underlineThickness == 'thick')?
                                             thickWidth : thinWidth;
                 canvasContext2D.beginPath();
                 canvasContext2D.moveTo(lineStartX, lineY);
