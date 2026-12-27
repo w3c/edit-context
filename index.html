@@ -562,6 +562,10 @@
             // plain text space. One approach is to use range.toString() to get the plain text
             // before the selection start/end, and use the text length as the selection index.
             let s = document.getSelection()
+            const parentContainer = this.view.div
+            if (!s || !parentContainer.contains(s.anchorNode) || !parentContainer.contains(s.focusNode)) {
+                return
+            }
             let range = new Range()
             range.setEnd(s.anchorNode, s.anchorOffset)
             range.setStartBefore(parentContainer)
@@ -640,7 +644,7 @@
         } 
         
         if (e.inputType === "insertFromDrop") {
-            newText = e.dataTransfer.getData('text/plain');
+            const newText = e.dataTransfer.getData('text/plain');
             let selection = document.getSelection();
             let caretPosition = selection.anchorOffset;
 
