@@ -1084,7 +1084,7 @@ host.editContext.addEventListener('textupdate', e =&gt; {
         <li>
             <p>If |focused| is null or if the [=shadow-including root=] of |focused| is not |document|, return null.</p>
             <p class="note">
-                The purpose of getting |focusable| through the [=top-level traversable=] is that
+                The purpose of getting |focused| through the [=top-level traversable=] is that
                 we want there to be only one [=active EditContext=] at a time per
                 [=top-level traversable=]. So if system focus is in some other document, this
                 document can't have an [=active EditContext=].
