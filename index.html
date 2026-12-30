@@ -115,13 +115,13 @@
                 <li><dfn>text formats</dfn> which is an array of [=text format=]. The array is initially empty.</li>
                 <li><dfn>control bounds</dfn> is a {{DOMRect}} describing the area of the viewport in which [=text=] is displayed.  It is in the [=client coordinate system=] and the initial x, y, width, and height are all 0.</li>
                 <li><dfn>selection bounds</dfn> is a {{DOMRect}} describing the position of selection. It is in the [=client coordinate system=] and the initial x, y, width, and height are all 0.</li>
-                <li><dfn>codepoint rects start index</dfn> which is an offset into [=text=] that respresents the position before the first codepoint whose location is reported by the first member of [=codepoint rects=] array.</li>
+                <li><dfn>codepoint rects start index</dfn> which is an offset into [=text=] that represents the position before the first codepoint whose location is reported by the first member of [=codepoint rects=] array.</li>
                 <li><dfn>codepoint rects</dfn> is an array of {{DOMRect}} defining the bounding box of each codepoint. The array is initially empty.</li>
             </ul>
             <p><dfn>text format</dfn> is a struct that indicates decorative properties that should be applied to the ranges of [=text=].  The struct contains:</p>
             <ul>
-                <li><dfn>range start</dfn> which is an offset into [=text=] that respresents the position before the first codepoint that should be decorated.</li>
-                <li><dfn>range end</dfn> which is an offset into [=text=] that respresents the position after the last codepoint that should be decorated.</li>
+                <li><dfn>range start</dfn> which is an offset into [=text=] that represents the position before the first codepoint that should be decorated.</li>
+                <li><dfn>range end</dfn> which is an offset into [=text=] that represents the position after the last codepoint that should be decorated.</li>
                 <li><dfn>underline style</dfn>, a {{UnderlineStyle}} which is the preferred underline style of the decorated [=text=] range.</li>
                 <li><dfn>underline thickness</dfn>, a {{UnderlineThickness}} which is the preferred underline thickness of the decorated [=text=] range.</li>
             </ul>
@@ -1361,9 +1361,9 @@ interface TextFormatUpdateEvent : Event {
 };</pre>
             <dl>
                 <dt>{{TextFormat/rangeStart}}, of type unsigned long, readonly</dt>
-                <dd>An offset that respresents the position before the first codepoint that should be decorated.</dd>
+                <dd>An offset that represents the position before the first codepoint that should be decorated.</dd>
                 <dt>{{TextFormat/rangeEnd}}, of type unsigned long, readonly</dt>
-                <dd>An offset that respresents the position after the last codepoint that should be decorated.</dd>
+                <dd>An offset that represents the position after the last codepoint that should be decorated.</dd>
                 <dt>{{TextFormat/underlineStyle}}, of type {{UnderlineStyle}}, readonly</dt>
                 <dd>The preferred underline style of the decorated text range.</dd>
                 <dt>{{TextFormat/underlineThickness}}, of type {{UnderlineThickness}}, readonly</dt>
